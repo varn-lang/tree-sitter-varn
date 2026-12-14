@@ -67,7 +67,7 @@
   "extends" "implements" "constructor"
   "public" "private" "protected" "static" "abstract" "override" "readonly" "mut" "out" "declare" "native"
   "get" "set"
-  "new" "delete" "void" "typeof" "keyof" "infer" "as" "is" "in" "of" "with"
+  "new" "delete" "void" "keyof" "infer" "unique" "satisfies" "as" "is" "in" "of" "with"
 ] @keyword
 
 ["async" "await" "yield"] @keyword.coroutine
