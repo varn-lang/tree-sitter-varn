@@ -10,6 +10,15 @@ construct, not only programs the checker would pass.
 (`std/`, `examples/`, `tests/`, minus the intentionally invalid `tests/errors` and
 `tests/planned`): 748 of 751 files parse without an `ERROR` or `MISSING` node.
 
+## Differential against the compiler
+
+`scripts/differential.mjs` parses every file with both the compiler (`vn inspect phases -p ast`,
+looking only at lexer and parser diagnostics) and this grammar, and lists the files where they
+disagree. `scripts/differential.allow` records the known disagreements as a ratchet: a new
+one fails, and so does one that no longer applies. Most of the 96 entries are `tests/errors`
+fixtures for constructs that Varn rejects with a rule that is not purely syntactic, which a
+highlighting grammar does not enforce.
+
 ## Known limitations
 
 - `x as T ? a : b` and `x is T ? a : b` read `T?` as a nullable type, so the ternary fails

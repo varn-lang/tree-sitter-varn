@@ -89,7 +89,6 @@ module.exports = grammar({
     [$.statement_block, $.object_type],
     [$.type_predicate, $.primary_expression, $.named_type],
     [$.type_predicate, $.this, $.this_type],
-    [$.index_signature],
     [$.type_predicate, $.conditional_type],
     [$.type_predicate, $.member_type],
     [$.method_definition, $.primary_expression, $.property_signature, $.method_signature],
@@ -147,14 +146,12 @@ module.exports = grammar({
     [$.match_pattern, $.literal_type],
     [$.enum_declaration],
     [$.interface_declaration],
-    [$.class_declaration, $.class_expression],
     [$._heritage_type, $.type],
     [$.primary_expression, $.template_literal_type],
     [$.primary_expression, $.literal_type],
     [$.this, $.this_type],
     [$._soft_identifier, $.function_type],
     [$.field_definition],
-    [$.class_expression],
     [$.parameter, $.rest_pattern],
     [$.decorator, $.decorator_call_expression],
     [$.for_in_statement, $.primary_expression],
@@ -235,7 +232,6 @@ module.exports = grammar({
       $.return_statement,
       $.throw_statement,
       $.empty_statement,
-      $.labeled_statement,
     ),
 
     _statement_end: _ => ';',
@@ -257,10 +253,6 @@ module.exports = grammar({
     expression_statement: $ => seq($._expressions, optional(';')),
 
     statement_block: $ => prec.right(seq('{', repeat($.statement), '}', optional(';'))),
-
-    labeled_statement: $ => prec.dynamic(-1, seq(
-      field('label', $._soft_identifier), ':', field('body', $.statement),
-    )),
 
     // imports / exports
 
@@ -296,7 +288,7 @@ module.exports = grammar({
     export_statement: $ => choice(
       seq(repeat($.decorator), 'export', '*', optional(seq('as', $._module_export_name)), 'from', field('source', $.string), optional(';')),
       seq(repeat($.decorator), 'export', $.export_clause, optional(seq('from', field('source', $.string))), optional(';')),
-      seq(repeat($.decorator), 'export', optional('default'), choice($.declaration, seq($.expression, optional(';')))),
+      seq(repeat($.decorator), 'export', $.declaration),
     ),
 
     export_clause: $ => seq('{', commaSep($.export_specifier), '}'),
@@ -395,9 +387,9 @@ module.exports = grammar({
 
     with_statement: $ => seq('with', field('object', $.parenthesized_expression), field('body', $.statement)),
 
-    break_statement: $ => seq('break', optional(field('label', $._soft_identifier)), optional(';')),
+    break_statement: $ => seq('break', optional(';')),
 
-    continue_statement: $ => seq('continue', optional(field('label', $._soft_identifier)), optional(';')),
+    continue_statement: $ => seq('continue', optional(';')),
 
     return_statement: $ => prec.right(seq('return', optional($._expressions), optional(';'))),
 
@@ -519,22 +511,10 @@ module.exports = grammar({
       $.method_definition,
       $.field_definition,
       $.static_block,
-      $.index_signature,
       ';',
     ),
 
     static_block: $ => seq('static', $.statement_block),
-
-    index_signature: $ => seq(
-      repeat($.modifier),
-      '[',
-      field('name', $._soft_identifier),
-      ':',
-      field('index_type', $.type),
-      ']',
-      $.type_annotation,
-      optional(choice(';', ',')),
-    ),
 
     field_definition: $ => seq(
       repeat($.decorator),
@@ -561,14 +541,11 @@ module.exports = grammar({
 
     _property_name: $ => choice(
       $._soft_identifier,
-      $.private_property_identifier,
       $.string,
       $.number,
       $.computed_property_name,
       'constructor',
     ),
-
-    private_property_identifier: _ => /#[\p{L}_$][\p{L}\p{N}_$]*/,
 
     computed_property_name: $ => seq('[', $.expression, ']'),
 
@@ -672,7 +649,6 @@ module.exports = grammar({
       $.object,
       $.array,
       $.function_expression,
-      $.class_expression,
       $.parenthesized_expression,
       $.member_expression,
       $.subscript_expression,
@@ -717,7 +693,7 @@ module.exports = grammar({
 
     spread_element: $ => seq('...', $.expression),
 
-    array: $ => seq('[', commaSep(optional(choice($.expression, $.spread_element))), ']'),
+    array: $ => seq('[', commaSep(choice($.expression, $.spread_element)), ']'),
 
     function_expression: $ => prec.right(seq(
       optional('async'),
@@ -728,15 +704,6 @@ module.exports = grammar({
       $.formal_parameters,
       optional($._return_type),
       field('body', $.statement_block),
-    )),
-
-    class_expression: $ => prec.right(seq(
-      repeat($.decorator),
-      'class',
-      optional(field('name', $._soft_identifier)),
-      optional($.type_parameters),
-      optional($.class_heritage),
-      field('body', $.class_body),
     )),
 
     arrow_function: $ => prec.right(seq(
@@ -778,7 +745,7 @@ module.exports = grammar({
     member_expression: $ => prec(PREC.MEMBER, seq(
       field('object', choice($.primary_expression, $.new_expression)),
       choice('.', '?.', '::'),
-      field('property', choice($._soft_identifier, $.private_property_identifier)),
+      field('property', $._soft_identifier),
     )),
 
     subscript_expression: $ => prec.right(PREC.MEMBER, seq(
@@ -980,7 +947,7 @@ module.exports = grammar({
 
     array_pattern: $ => seq(
       '[',
-      commaSep(optional(choice($.pattern, $.assignment_pattern))),
+      commaSep(choice($.pattern, $.assignment_pattern)),
       ']',
     ),
 
@@ -995,7 +962,6 @@ module.exports = grammar({
       $.tuple_type,
       $.object_type,
       $.union_type,
-      $.intersection_type,
       $.function_type,
       $.parenthesized_type,
       $.nullable_type,
@@ -1054,7 +1020,7 @@ module.exports = grammar({
 
     object_type: $ => seq(
       '{',
-      repeat(choice($.property_signature, $.method_signature, $.index_signature, ',', ';')),
+      repeat(choice($.property_signature, $.method_signature, ',', ';')),
       '}',
     ),
 
@@ -1078,8 +1044,6 @@ module.exports = grammar({
     ),
 
     union_type: $ => prec.left(PREC.BIT_OR, seq(optional($.type), '|', $.type)),
-
-    intersection_type: $ => prec.left(PREC.BIT_AND, seq(optional($.type), '&', $.type)),
 
     function_type: $ => prec.right(seq(
       optional('async'),

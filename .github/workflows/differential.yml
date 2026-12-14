@@ -1,0 +1,24 @@
+name: Differential
+on:
+  schedule:
+    - cron: "41 6 * * 1"
+  workflow_dispatch:
+jobs:
+  differential:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install -g tree-sitter-cli@0.27.3
+      - run: git clone --depth 1 https://github.com/varn-lang/varn.git /tmp/varn
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: /tmp/varn
+      - name: Build the compiler
+        working-directory: /tmp/varn
+        run: cargo build --profile quick --bin vn
+      - name: Parser differential
+        run: node scripts/differential.mjs /tmp/varn/target/quick/vn /tmp/varn

@@ -3,7 +3,6 @@
 
 (shorthand_property_identifier) @variable
 (shorthand_property_identifier_pattern) @variable
-(private_property_identifier) @property
 
 (member_expression property: (identifier) @property)
 (pair key: (identifier) @property)
