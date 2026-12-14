@@ -1,0 +1,20 @@
+{
+  "name": "tree-sitter-varn",
+  "version": "0.1.0",
+  "description": "Tree-sitter grammar for the Varn programming language",
+  "license": "Apache-2.0",
+  "repository": "github:varn-lang/tree-sitter-varn",
+  "main": "bindings/node",
+  "keywords": ["parser", "tree-sitter", "varn"],
+  "files": ["grammar.js", "src", "queries"],
+  "tree-sitter": [
+    {
+      "scope": "source.vn",
+      "file-types": ["vn"],
+      "highlights": "queries/highlights.scm"
+    }
+  ],
+  "devDependencies": {
+    "tree-sitter-cli": "^0.27.0"
+  }
+}

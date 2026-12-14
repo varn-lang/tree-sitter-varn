@@ -1,0 +1,38 @@
+# tree-sitter-varn
+
+[Tree-sitter](https://tree-sitter.github.io) grammar for [Varn](https://github.com/varn-lang/varn).
+
+It targets syntax highlighting, folding, indentation and structural editing, so it is
+deliberately more permissive than the compiler's parser: it accepts the shape of every
+construct, not only programs the checker would pass.
+
+**Coverage.** `scripts/scan-corpus.sh` parses every `.vn` file in `varn-lang/varn`
+(`std/`, `examples/`, `tests/`, minus the intentionally invalid `tests/errors` and
+`tests/planned`): 748 of 751 files parse without an `ERROR` or `MISSING` node.
+
+## Known limitations
+
+- `x as T ? a : b` and `x is T ? a : b` read `T?` as a nullable type, so the ternary fails
+  to parse. Parenthesize the type test: `(x is T) ? a : b`.
+- A union type directly after `is` inside an interpolation (`${x is str[] | int[]}`).
+
+## Queries
+
+`queries/` ships `highlights.scm`, `locals.scm`, `folds.scm` and `indents.scm`.
+Capture names follow the Neovim / nvim-treesitter conventions.
+
+## Develop
+
+```sh
+npm install -g tree-sitter-cli
+tree-sitter generate
+tree-sitter test
+scripts/scan-corpus.sh path/to/varn
+```
+
+Template strings use a small external scanner (`src/scanner.c`) so `//` and whitespace
+inside the text are not read as comments.
+
+The generated parser under `src/` is committed; CI fails if it is stale.
+
+Licensed under Apache-2.0.

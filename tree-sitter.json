@@ -1,0 +1,24 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "varn",
+      "camelcase": "Varn",
+      "title": "Varn",
+      "scope": "source.vn",
+      "file-types": ["vn"],
+      "injection-regex": "^(vn|varn)$",
+      "highlights": "queries/highlights.scm",
+      "locals": "queries/locals.scm",
+      "folds": "queries/folds.scm",
+      "indents": "queries/indents.scm",
+      "external-files": ["src/scanner.c"]
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "Apache-2.0",
+    "description": "Tree-sitter grammar for the Varn programming language",
+    "links": { "repository": "https://github.com/varn-lang/tree-sitter-varn" }
+  }
+}
