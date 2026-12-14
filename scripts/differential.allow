@@ -30,6 +30,14 @@ compiler-rejects tests/errors/import-unresolved-with-generic-use.vn
 compiler-rejects tests/errors/import-without-extension.vn
 compiler-rejects tests/errors/increment-has-no-value.vn
 compiler-rejects tests/errors/instanceof-is-gone.vn
+compiler-rejects tests/errors/int-audit-double-minus.vn
+compiler-rejects tests/errors/int-audit-literal-malformed-2.vn
+compiler-rejects tests/errors/int-audit-literal-malformed-3.vn
+compiler-rejects tests/errors/int-audit-literal-malformed-4.vn
+compiler-rejects tests/errors/int-audit-literal-malformed-5.vn
+compiler-rejects tests/errors/int-audit-literal-malformed-6.vn
+compiler-rejects tests/errors/int-audit-literal-malformed-7.vn
+compiler-rejects tests/errors/int-audit-sign-before-power.vn
 compiler-rejects tests/errors/interface-mut-on-method.vn
 compiler-rejects tests/errors/interface-readonly-modifier-is-gone.vn
 compiler-rejects tests/errors/invalid-import-path.vn

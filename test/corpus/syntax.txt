@@ -440,3 +440,56 @@ const w = items?.[0];
       (subscript_expression
         (identifier)
         (number)))))
+
+================================================================================
+match with negative numeric literal patterns
+================================================================================
+
+const label = match (n) {
+    -1 => "minus one",
+    -0x10 => "minus sixteen",
+    -1.5 => "float",
+    0 | 1 => "small",
+    _ => "other"
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (lexical_declaration
+    (variable_declarator
+      (identifier)
+      (match_expression
+        (parenthesized_expression
+          (identifier))
+        (match_body
+          (match_arm
+            (match_pattern
+              (unary_minus)
+              (number))
+            (string
+              (string_fragment)))
+          (match_arm
+            (match_pattern
+              (unary_minus)
+              (number))
+            (string
+              (string_fragment)))
+          (match_arm
+            (match_pattern
+              (unary_minus)
+              (number))
+            (string
+              (string_fragment)))
+          (match_arm
+            (match_pattern
+              (match_pattern
+                (number))
+              (match_pattern
+                (number)))
+            (string
+              (string_fragment)))
+          (match_arm
+            (match_pattern)
+            (string
+              (string_fragment))))))))

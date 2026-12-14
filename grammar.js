@@ -895,7 +895,7 @@ module.exports = grammar({
       $.false,
       $.null,
       $.regex,
-      seq(optional($.unary_minus), $.number, choice('..', '..='), optional(seq(optional($.unary_minus), $.number))),
+      seq($.unary_minus, $.number),
       seq('[', commaSep(optional(choice($.match_pattern, seq('...', optional($._soft_identifier))))), ']'),
       seq('{', commaSep(optional(choice(
         seq($._property_name, optional(seq(':', $.match_pattern))),
