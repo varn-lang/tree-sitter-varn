@@ -86,6 +86,10 @@
         "named": true
       },
       {
+        "type": "satisfies_expression",
+        "named": true
+      },
+      {
         "type": "ternary_expression",
         "named": true
       },
@@ -394,11 +398,11 @@
         "named": true
       },
       {
-        "type": "typeof_type",
+        "type": "union_type",
         "named": true
       },
       {
-        "type": "union_type",
+        "type": "unique_type",
         "named": true
       }
     ]
@@ -3389,6 +3393,25 @@
     }
   },
   {
+    "type": "satisfies_expression",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "expression",
+          "named": true
+        },
+        {
+          "type": "type",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "sequence_expression",
     "named": true,
     "fields": {},
@@ -4015,21 +4038,6 @@
     }
   },
   {
-    "type": "typeof_type",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "primary_expression",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "unary_expression",
     "named": true,
     "fields": {
@@ -4064,10 +4072,6 @@
             "named": false
           },
           {
-            "type": "typeof",
-            "named": false
-          },
-          {
             "type": "void",
             "named": false
           },
@@ -4090,6 +4094,21 @@
     "fields": {},
     "children": {
       "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "type",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "unique_type",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
       "required": true,
       "types": [
         {
@@ -4340,14 +4359,6 @@
     "named": false
   },
   {
-    "type": "+?",
-    "named": false
-  },
-  {
-    "type": "+readonly",
-    "named": false
-  },
-  {
     "type": ",",
     "named": false
   },
@@ -4361,14 +4372,6 @@
   },
   {
     "type": "-=",
-    "named": false
-  },
-  {
-    "type": "-?",
-    "named": false
-  },
-  {
-    "type": "-readonly",
     "named": false
   },
   {
@@ -4469,6 +4472,10 @@
   },
   {
     "type": "?.",
+    "named": false
+  },
+  {
+    "type": "?.[",
     "named": false
   },
   {
@@ -4749,6 +4756,10 @@
     "named": false
   },
   {
+    "type": "satisfies",
+    "named": false
+  },
+  {
     "type": "set",
     "named": false
   },
@@ -4793,7 +4804,7 @@
     "named": false
   },
   {
-    "type": "typeof",
+    "type": "unique",
     "named": false
   },
   {

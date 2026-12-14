@@ -65,6 +65,7 @@ module.exports = grammar({
   ],
 
   conflicts: $ => [
+    [$.call_expression, $.new_expression, $.member_expression],
     [$.type_predicate, $.nullable_type],
     [$.nullable_type, $.conditional_type],
     [$.nullable_type, $.ternary_expression],
@@ -644,6 +645,7 @@ module.exports = grammar({
       $.update_expression,
       $.new_expression,
       $.cast_expression,
+      $.satisfies_expression,
       $.is_expression,
       $.arrow_function,
       $.range_expression,
@@ -781,8 +783,8 @@ module.exports = grammar({
 
     subscript_expression: $ => prec.right(PREC.MEMBER, seq(
       field('object', choice($.primary_expression, $.new_expression)),
-      optional('?.'),
-      '[', field('index', $._expressions), ']',
+      choice('[', '?.['),
+      field('index', $._expressions), ']',
     )),
 
     non_null_expression: $ => prec.left(PREC.POSTFIX, seq($.primary_expression, '!')),
@@ -813,7 +815,7 @@ module.exports = grammar({
     )),
 
     unary_expression: $ => prec.left(PREC.UNARY, seq(
-      field('operator', choice('!', '~', '-', '+', 'void', 'delete', 'typeof')),
+      field('operator', choice('!', '~', '-', '+', 'void', 'delete')),
       field('argument', $.expression),
     )),
 
@@ -882,6 +884,8 @@ module.exports = grammar({
       optional(choice('?', '!')),
       $.type,
     )),
+
+    satisfies_expression: $ => prec.left(PREC.CAST, seq($.expression, 'satisfies', $.type)),
 
     is_expression: $ => prec.left(PREC.REL, seq(
       $.expression,
@@ -998,7 +1002,7 @@ module.exports = grammar({
       $.readonly_type,
       $.conditional_type,
       $.keyof_type,
-      $.typeof_type,
+      $.unique_type,
       $.infer_type,
       $.indexed_access_type,
       $.this_type,
@@ -1093,7 +1097,7 @@ module.exports = grammar({
 
     keyof_type: $ => prec.right(PREC.UNARY, seq('keyof', $.type)),
 
-    typeof_type: $ => prec.right(PREC.UNARY, seq('typeof', $.primary_expression)),
+    unique_type: $ => prec.right(PREC.UNARY, seq('unique', $.type)),
 
     infer_type: $ => seq('infer', $._soft_identifier),
 
@@ -1105,9 +1109,9 @@ module.exports = grammar({
 
     mapped_type: $ => seq(
       '{',
-      optional(choice('readonly', '-readonly', '+readonly')),
+      optional('readonly'),
       '[', $._soft_identifier, 'in', $.type, optional(seq('as', $.type)), ']',
-      optional(choice('?', '-?', '+?')),
+      optional('?'),
       optional($.type_annotation),
       optional(choice(',', ';')),
       '}',

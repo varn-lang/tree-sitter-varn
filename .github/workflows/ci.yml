@@ -18,6 +18,8 @@ jobs:
           git diff --exit-code -- src
       - name: Corpus tests
         run: tree-sitter test
+      - name: Grammar agrees with the compiler's token table
+        run: node scripts/check-syntax.mjs https://raw.githubusercontent.com/varn-lang/varn/main/syntax/tokens.json
       - name: Queries compile
         run: |
           for q in highlights folds indents locals; do

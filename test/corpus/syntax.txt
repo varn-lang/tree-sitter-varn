@@ -411,3 +411,32 @@ const s = base with { x: 5 };
           (pair
             (identifier)
             (number)))))))
+
+================================================================================
+Unique types, satisfies and optional subscripts
+================================================================================
+type Id = unique int;
+const v = value satisfies Shape;
+const w = items?.[0];
+
+---
+
+(program
+  (type_alias_declaration
+    (identifier)
+    (unique_type
+      (named_type
+        (identifier))))
+  (lexical_declaration
+    (variable_declarator
+      (identifier)
+      (satisfies_expression
+        (identifier)
+        (named_type
+          (identifier)))))
+  (lexical_declaration
+    (variable_declarator
+      (identifier)
+      (subscript_expression
+        (identifier)
+        (number)))))

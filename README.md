@@ -28,7 +28,12 @@ npm install -g tree-sitter-cli
 tree-sitter generate
 tree-sitter test
 scripts/scan-corpus.sh path/to/varn
+node scripts/check-syntax.mjs path/to/varn/syntax/tokens.json
 ```
+
+`check-syntax.mjs` compares the grammar's keywords and operators with `syntax/tokens.json`,
+which `cargo xtask syntax` generates from the compiler's own token table. CI runs it against
+`varn-lang/varn@main`, so the grammar cannot drift from the lexer unnoticed.
 
 Template strings use a small external scanner (`src/scanner.c`) so `//` and whitespace
 inside the text are not read as comments.
